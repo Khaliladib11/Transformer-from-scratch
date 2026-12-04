@@ -4,13 +4,9 @@ Test suite for Encoder and Decoder components
 import pytest
 import torch
 import torch.nn as nn
-import sys
-import os
 
-# Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from encoder import Encoder, EncoderBlock
-from decoder import Decoder, DecoderBlock
+from src.encoder import Encoder, EncoderBlock
+from src.decoder import Decoder, DecoderBlock
 
 
 class TestEncoderBlock:

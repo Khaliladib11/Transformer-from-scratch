@@ -4,12 +4,8 @@ Test suite for Multi-Head Attention mechanism
 import pytest
 import torch
 import torch.nn as nn
-import sys
-import os
 
-# Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from attention import MultiHeadAttention
+from src.attention import MultiHeadAttention
 
 
 class TestMultiHeadAttention:
