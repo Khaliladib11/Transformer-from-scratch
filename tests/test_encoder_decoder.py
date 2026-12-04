@@ -21,7 +21,14 @@ class TestEncoderBlock:
         """Test encoder block creation"""
         assert encoder_block.attention.embed_dim == 128
         assert encoder_block.attention.heads == 4
-    
+
+    def test_encoder_block_has_separate_layer_norms(self, encoder_block):
+        """Each sub-layer must have its own LayerNorm parameters, not one shared norm"""
+        norms = [m for m in encoder_block.modules() if isinstance(m, nn.LayerNorm)]
+        assert len(norms) == 2
+        assert encoder_block.attn_norm is not encoder_block.ff_norm
+        assert encoder_block.attn_norm.weight.data_ptr() != encoder_block.ff_norm.weight.data_ptr()
+
     def test_encoder_block_forward(self, encoder_block):
         """Test encoder block forward pass"""
         batch_size, seq_len, embed_dim = 2, 6, 128
