@@ -23,7 +23,9 @@ class EncoderBlock(nn.Module):
         super(EncoderBlock, self).__init__()
 
         self.attention = MultiHeadAttention(embed_dim=embed_dim, heads=heads)  # the multi-head attention
-        self.norm = nn.LayerNorm(embed_dim)  # the normalization layer
+        # each sub-layer gets its own LayerNorm (separate learned scale/shift), as in the paper
+        self.attn_norm = nn.LayerNorm(embed_dim)  # after attention
+        self.ff_norm = nn.LayerNorm(embed_dim)  # after feed-forward
 
         # the FeedForward layer
         self.feed_forward = nn.Sequential(
@@ -44,7 +46,7 @@ class EncoderBlock(nn.Module):
         attention_out = attention_out + value  # e.g.: 32x10x512
 
         # after that we normalize and use dropout
-        attention_norm = self.dropout(self.norm(attention_out))  # e.g.: 32x10x512
+        attention_norm = self.dropout(self.attn_norm(attention_out))  # e.g.: 32x10x512
         # print(attention_norm.shape)
 
         #################### Feed-Forwar Network ####################
@@ -54,7 +56,7 @@ class EncoderBlock(nn.Module):
         fc_out = fc_out + attention_norm  # e.g.: 32x10x512
 
         # dropout + normalization
-        fc_norm = self.dropout(self.norm(fc_out))  # e.g.: 32x10x512
+        fc_norm = self.dropout(self.ff_norm(fc_out))  # e.g.: 32x10x512
 
         return fc_norm
 
