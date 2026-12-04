@@ -4,12 +4,8 @@ Test suite for Embedding and Positional Encoding components
 import pytest
 import torch
 import math
-import sys
-import os
 
-# Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from embed import Embedding, PositionalEncoding
+from src.embed import Embedding, PositionalEncoding
 
 
 class TestEmbedding:

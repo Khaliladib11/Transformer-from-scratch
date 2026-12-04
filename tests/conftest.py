@@ -3,13 +3,8 @@ Pytest configuration and fixtures for Transformer tests
 """
 import pytest
 import torch
-import sys
-import os
 
-# Add src directory to path so we can import our modules
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-
-from transformer import Transformer
+from src.transformer import Transformer
 
 
 @pytest.fixture
