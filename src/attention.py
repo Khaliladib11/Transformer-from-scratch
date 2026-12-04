@@ -58,7 +58,7 @@ class MultiHeadAttention(nn.Module):
         if mask is not None:
             # mask: True = attend, False = don't attend
             # We mask positions where mask == False with large negative value
-            product = product.masked_fill(~mask, float("-1e20"))
+            product = product.masked_fill(~mask, torch.finfo(product.dtype).min)
 
         scores = F.softmax(product, dim=-1)  # (batch_size, heads, q_len, k_len)
 
